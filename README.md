@@ -243,14 +243,13 @@ We **calculate balances dynamically** from the group's expense (and settlement) 
 ## Output
 
 ### 1. Login Page
-
-![alt text](image.png)
+![alt text](image-4.png)
 
 ### 2. Groups Page (My Groups & Create Group)
-![alt text](image-3.png)
+![alt text](image-5.png)
 
 ### 3. Group Details Page (Member Balances, Who Pays Whom & Expenses)
-![alt text](image-1.png)
+![alt text](image-6.png)
 
 ### 4. Settle Up & Settlements History
-![alt text](image-2.png)
+![alt text](image-7.png)

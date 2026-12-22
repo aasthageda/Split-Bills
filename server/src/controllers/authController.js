@@ -1,8 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const AppError = require('../utils/AppError');
-const asyncHandler = require('../utils/asyncHandler');
+const { AppError, asyncHandler } = require('../middleware/errorMiddleware');
 const { validateLoginInput } = require('../validators/validators');
 const { env } = require('../config/env');
 

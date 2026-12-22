@@ -1,13 +1,15 @@
+const mongoose = require('mongoose');
 const app = require('./src/app');
 const { env, validateEnv } = require('./src/config/env');
-const { connectDB } = require('./src/config/db');
 
 async function startServer() {
   validateEnv({ requireJwt: true });
-  await connectDB(env.mongoUri);
+  mongoose.set('strictQuery', true);
+  const conn = await mongoose.connect(env.mongoUri);
+  console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
 
   app.listen(env.port, () => {
-    console.log(`INT-03 Split Bills API listening on http://localhost:${env.port}`);
+    console.log(`Split Bills API listening on http://localhost:${env.port}`);
   });
 }
 

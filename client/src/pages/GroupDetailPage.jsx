@@ -4,7 +4,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { formatPaiseToRupees, parseRupeesToPaise } from '../utils/currency';
 import Navbar from '../components/Navbar';
-import Alert from '../components/Alert';
+import { Alert, Breadcrumbs } from '../components/UI';
 
 function formatTimestamp(isoString) {
   if (!isoString) return '';
@@ -176,9 +176,15 @@ export default function GroupDetailPage() {
     <div className="app-shell">
       <Navbar />
       <main className="container page-content">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', to: '/groups' },
+            { label: 'My Groups', to: '/groups' },
+            { label: group ? group.name : 'Group Details' },
+          ]}
+        />
         <div className="page-header">
           <div>
-            <Link to="/groups" className="back-link">← Back to Groups</Link>
             <h1>{group ? group.name : 'Group Details'}</h1>
             {group && (
               <p className="muted">

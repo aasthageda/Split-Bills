@@ -1,7 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const AppError = require('../utils/AppError');
-const asyncHandler = require('../utils/asyncHandler');
+const { AppError, asyncHandler } = require('./errorMiddleware');
 const { env } = require('../config/env');
 
 const requireAuth = asyncHandler(async (req, res, next) => {

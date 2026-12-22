@@ -1,4 +1,17 @@
-const AppError = require('../utils/AppError');
+class AppError extends Error {
+  constructor(message, statusCode = 500) {
+    super(message);
+    this.statusCode = statusCode;
+    this.isOperational = true;
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+function asyncHandler(fn) {
+  return (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
 
 function notFoundHandler(req, res, next) {
   next(new AppError(`Route not found: ${req.method} ${req.originalUrl}`, 404));
@@ -8,27 +21,22 @@ function errorHandler(err, req, res, _next) {
   let statusCode = err.statusCode || 500;
   let message = err.message || 'Internal server error';
 
-  // Mongoose invalid ObjectId cast error
   if (err.name === 'CastError') {
     statusCode = 400;
     message = `Invalid ${err.path}: "${err.value}"`;
   }
 
-  // Mongoose schema validation error
   if (err.name === 'ValidationError') {
     statusCode = 400;
-    const messages = Object.values(err.errors).map((e) => e.message);
-    message = messages.join('; ');
+    message = Object.values(err.errors).map((e) => e.message).join('; ');
   }
 
-  // Mongoose duplicate key error
   if (err.code === 11000) {
     statusCode = 409;
     const fields = Object.keys(err.keyPattern || {}).join(', ');
     message = `Duplicate value for field(s): ${fields}`;
   }
 
-  // Malformed JSON request body
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     statusCode = 400;
     message = 'Invalid JSON in request body';
@@ -38,9 +46,7 @@ function errorHandler(err, req, res, _next) {
     console.error('[ERROR]', err);
   }
 
-  res.status(statusCode).json({
-    error: message,
-  });
+  res.status(statusCode).json({ error: message });
 }
 
-module.exports = { notFoundHandler, errorHandler };
+module.exports = { AppError, asyncHandler, notFoundHandler, errorHandler };

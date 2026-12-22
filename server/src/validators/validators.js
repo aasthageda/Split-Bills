@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const AppError = require('../utils/AppError');
+const { AppError } = require('../middleware/errorMiddleware');
 const { MIN_AMOUNT_PAISE, MAX_AMOUNT_PAISE } = require('../models/Expense');
 
 function isValidObjectId(id) {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import Alert from '../components/Alert';
+import { Alert } from '../components/UI';
 
 const DEMO_ACCOUNTS = [
   { label: 'Astha', email: 'astha@demo.local' },
@@ -52,7 +52,9 @@ export default function LoginPage() {
     <div className="auth-layout">
       <div className="card auth-card">
         <div className="auth-header">
-          <div className="brand-mark brand-mark-lg">₹</div>
+          <div className="auth-logo-wrap">
+            <img src="/favicon.svg" width={54} height={54} alt="" className="app-logo-svg" />
+          </div>
           <h1>Split Bills</h1>
           <p className="muted">Sign in with a seeded account to manage trip expenses.</p>
         </div>

@@ -1,7 +1,6 @@
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const { env, validateEnv } = require('../config/env');
-const { connectDB } = require('../config/db');
 const User = require('../models/User');
 
 /**
@@ -29,7 +28,8 @@ const DEMO_USERS = [
 
 async function seed() {
   validateEnv({ requireJwt: false });
-  await connectDB(env.mongoUri);
+  mongoose.set('strictQuery', true);
+  await mongoose.connect(env.mongoUri);
 
   console.log('Seeding 3 demo users...');
 

@@ -14,7 +14,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner container">
         <Link to="/groups" className="brand">
-          <span className="brand-mark">₹</span>
+          <img src="/favicon.svg" width={32} height={32} alt="" className="app-logo-svg" />
           <span className="brand-text">Split Bills</span>
         </Link>
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
-import Alert from '../components/Alert';
+import { Alert, Breadcrumbs } from '../components/UI';
 
 export default function GroupsPage() {
   const { user } = useAuth();
@@ -79,6 +79,7 @@ export default function GroupsPage() {
     <div className="app-shell">
       <Navbar />
       <main className="container page-content">
+        <Breadcrumbs items={[{ label: 'Home', to: '/groups' }, { label: 'My Groups' }]} />
         <div className="page-header">
           <div>
             <h1>My Groups</h1>

@@ -2,8 +2,7 @@ const Group = require('../models/Group');
 const User = require('../models/User');
 const Expense = require('../models/Expense');
 const Settlement = require('../models/Settlement');
-const AppError = require('../utils/AppError');
-const asyncHandler = require('../utils/asyncHandler');
+const { AppError, asyncHandler } = require('../middleware/errorMiddleware');
 const {
   splitEqually,
   calculateBalances,
